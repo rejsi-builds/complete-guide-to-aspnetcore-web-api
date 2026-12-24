@@ -21,6 +21,16 @@ namespace my_books.Controllers
             _booksService = booksService;
         }
 
+        // returns a random unread book, optionally filtered by genre
+        [HttpGet("surprise-me")]
+        public IActionResult SurpriseMe(string genre)
+        {
+            SurpriseBookVM book = _booksService.GetRandomUnreadBook(genre);
+            if (book == null)
+                return NotFound("No unread books found.");
+            return Ok(book);
+        }
+
         [Authorize(Roles = UserRoles.Author)]
         [HttpGet("get-all-books")]
         public IActionResult GetAllBooks()
@@ -38,14 +48,14 @@ namespace my_books.Controllers
         }
 
         [HttpPost("add-book-with-authors")]
-        public IActionResult AddBook([FromBody]BookVM book)
+        public IActionResult AddBook([FromBody] BookVM book)
         {
             _booksService.AddBookWithAuthors(book);
             return Ok();
         }
 
         [HttpPut("update-book-by-id/{id}")]
-        public IActionResult UpdateBookById(int id, [FromBody]BookVM book)
+        public IActionResult UpdateBookById(int id, [FromBody] BookVM book)
         {
             var updatedBook = _booksService.UpdateBookById(id, book);
             return Ok(updatedBook);
