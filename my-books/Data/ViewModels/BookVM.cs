@@ -5,6 +5,16 @@ using System.Threading.Tasks;
 
 namespace my_books.Data.ViewModels
 {
+    // holds the details of the randomly selected unread book
+    public class SurpriseBookVM
+    {
+        public string Title { get; set; }
+        public string Genre { get; set; }
+        public string PublisherName { get; set; }
+        public List<string> AuthorNames { get; set; }
+        public int ChosenFrom { get; set; }
+    }
+
     public class BookVM
     {
         public string Title { get; set; }
